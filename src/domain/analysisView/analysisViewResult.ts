@@ -72,6 +72,11 @@ import {
   espNvsViewRequestSchema,
 } from "./espNvsView.js";
 import {
+  firmwareHardwareFootprintSummarySchema,
+  firmwareHardwareFootprintViewItemsSchema,
+  firmwareHardwareFootprintViewRequestSchema,
+} from "./firmwareHardwareFootprintView.js";
+import {
   firmwareMmioSynthesisSummarySchema,
   firmwareMmioSynthesisViewItemsSchema,
   firmwareMmioSynthesisViewRequestSchema,
@@ -247,6 +252,7 @@ import { desktopApplicationSummaryViewResultSchema } from "./summarySchemas/desk
 import { devicetreeSummaryViewResultSchema } from "./summarySchemas/devicetreeSummarySchema.js";
 import { evtxArchiveSummaryViewResultSchema } from "./summarySchemas/evtxArchiveSummarySchema.js";
 import { espNvsSummaryViewResultSchema } from "./summarySchemas/espNvsSummarySchema.js";
+import { firmwareHardwareFootprintSummaryViewResultSchema } from "./summarySchemas/firmwareHardwareFootprintSummarySchema.js";
 import { firmwareMmioSynthesisSummaryViewResultSchema } from "./summarySchemas/firmwareMmioSynthesisSummarySchema.js";
 import { firmwareVectorTableSummaryViewResultSchema } from "./summarySchemas/firmwareVectorTableSummarySchema.js";
 import { labviewArtifactSummaryViewResultSchema } from "./summarySchemas/labviewArtifactSummarySchema.js";
@@ -385,6 +391,7 @@ export {
   desktopApplicationSummaryViewResultSchema,
   devicetreeSummaryViewResultSchema,
   espNvsSummaryViewResultSchema,
+  firmwareHardwareFootprintSummaryViewResultSchema,
   firmwareLiteralPoolsPageViewResultSchema,
   firmwareLiteralPoolsSummaryViewResultSchema,
   firmwareMmioSynthesisSummaryViewResultSchema,
@@ -857,6 +864,7 @@ export const analysisViewResultSchema = z.discriminatedUnion("kind", [
     devicetreeSummaryViewResultSchema,
     evtxArchiveSummaryViewResultSchema,
     espNvsSummaryViewResultSchema,
+    firmwareHardwareFootprintSummaryViewResultSchema,
     firmwareLiteralPoolsSummaryViewResultSchema,
     firmwareMmioSynthesisSummaryViewResultSchema,
     firmwareVectorTableSummaryViewResultSchema,
@@ -950,6 +958,14 @@ export const analysisViewResultSchema = z.discriminatedUnion("kind", [
     view: firmwareVectorTableViewRequestSchema,
     vector_table: firmwareVectorTableSummarySchema,
     items: firmwareVectorTableViewItemsSchema,
+  }),
+  z.strictObject({
+    ...viewResultBase,
+    kind: z.literal("firmware-hardware-footprint"),
+    parent_operation: z.literal("inspect_firmware_hardware_footprint"),
+    view: firmwareHardwareFootprintViewRequestSchema,
+    hardware_footprint: firmwareHardwareFootprintSummarySchema,
+    items: firmwareHardwareFootprintViewItemsSchema,
   }),
   z.strictObject({
     ...viewResultBase,

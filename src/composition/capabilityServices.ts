@@ -98,6 +98,7 @@ import { createRecordedCrashService } from "./binaryDiagnostics/recordedCrash.js
 import { createBinaryLayoutService } from "./binaryDiagnostics/binaryLayout.js";
 import { createDevicetreeService } from "./binaryDiagnostics/devicetree.js";
 import { createEspNvsService } from "./binaryDiagnostics/espNvs.js";
+import { createFirmwareHardwareFootprintService } from "./binaryDiagnostics/firmwareHardwareFootprint.js";
 import { createFirmwareLiteralPoolsService } from "./binaryDiagnostics/firmwareLiteralPools.js";
 import { createFirmwareMmioSynthesisService } from "./binaryDiagnostics/firmwareMmioSynthesis.js";
 import { createFirmwareVectorTableService } from "./binaryDiagnostics/firmwareVectorTable.js";
@@ -423,6 +424,9 @@ const modules = {
   firmwareLiteralPools: service(() => createFirmwareLiteralPoolsService()),
   firmwareMmioSynthesis: service(() => createFirmwareMmioSynthesisService()),
   firmwareVectorTable: service(() => createFirmwareVectorTableService()),
+  firmwareHardwareFootprint: service(() =>
+    createFirmwareHardwareFootprintService(),
+  ),
   elfNotes: service(() => createElfNotesService()),
   dwarfUnits: service(() => createDwarfUnitsService()),
   elfDebugLink: service(() => createElfDebugLinkService()),

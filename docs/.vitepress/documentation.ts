@@ -375,6 +375,11 @@ export const documentationSections = [
       },
       guideAtRoute("Flattened devicetree inspection", "/devicetree"),
       {
+        text: "Bare-metal hardware footprint triage",
+        source: "guides/firmware/firmware-hardware-footprint.md",
+        route: "/firmware-hardware-footprint",
+      },
+      {
         text: "Firmware literal-pool MMIO disassembly",
         source: "guides/firmware/firmware-literal-pools.md",
         route: "/firmware-literal-pools",
