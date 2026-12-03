@@ -379,6 +379,11 @@ export const documentationSections = [
         source: "guides/firmware/firmware-literal-pools.md",
         route: "/firmware-literal-pools",
       },
+      {
+        text: "Firmware register bitfields and RMW",
+        source: "guides/firmware/firmware-register-bitfields.md",
+        route: "/firmware-register-bitfields",
+      },
       guideAtRoute("ESP flash images", "/esp-flash-image"),
       {
         text: "ESP-IDF NVS partitions",

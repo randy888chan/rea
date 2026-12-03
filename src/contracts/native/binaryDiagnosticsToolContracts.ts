@@ -7,7 +7,12 @@ import { devicetreeSummaryViewResultSchema } from "../../domain/analysisView/sum
 import { espNvsSummaryViewResultSchema } from "../../domain/analysisView/summarySchemas/espNvsSummarySchema.js";
 import { firmwareLiteralPoolsSummaryViewResultSchema } from "../../domain/analysisView/summarySchemas/firmwareLiteralPoolsSummarySchema.js";
 import { firmwareMmioSynthesisSummaryViewResultSchema } from "../../domain/analysisView/summarySchemas/firmwareMmioSynthesisSummarySchema.js";
+import { firmwareRegisterBitfieldsSummaryViewResultSchema } from "../../domain/analysisView/summarySchemas/firmwareRegisterBitfieldsSummarySchema.js";
 import { firmwareVectorTableSummaryViewResultSchema } from "../../domain/analysisView/summarySchemas/firmwareVectorTableSummarySchema.js";
+import {
+  firmwareRegisterBitfieldsReportSchema,
+  inspectFirmwareRegisterBitfieldsInputSchema,
+} from "../../domain/firmware/firmwareRegisterBitfields.js";
 import {
   firmwareMmioSynthesisSchema,
   inspectFirmwareMmioSynthesisInputSchema,
@@ -776,6 +781,46 @@ export const BINARY_DIAGNOSTICS_TOOL_CONTRACTS = [
           architecture: "mips32be",
           base_address: "0xbfc00000",
           detail: "summary",
+        },
+      },
+    ],
+  },
+  {
+    name: "inspect_firmware_register_bitfields",
+    availability: "standalone",
+    cli: true,
+    ...toolContractMetadata(
+      "inspect_firmware_register_bitfields",
+      evidenceEffects,
+    ),
+    kind: "native-provider",
+    description:
+      "Decode MMIO direct writes, read-modify-write (ORR/BIC/ANDI) bitmasks, and hardware status-polling spin loops across arm-thumb, arm-a32, riscv32, riscv64, and mips32le bare-metal firmware via a shared hardware Micro-IR without executing code. When svd_xml is supplied, slices and retains only the CMSIS-SVD registers, bitfields, and enumerated values actually touched in the scanned window while flagging unbounded_mmio_poll_loop, write_to_read_only_bitfield, reserved_bits_modified, and ambiguous_svd_register_address anomalies. Summary delivery keeps inline context small while retaining complete Evidence for inspect_analysis_view kind firmware-register-bitfields.",
+    inputSchema: inspectFirmwareRegisterBitfieldsInputSchema.extend({
+      detail: analysisDetailSchema,
+    }),
+    outputSchema: analysisDetailOutputSchemaOf(
+      firmwareRegisterBitfieldsReportSchema,
+      firmwareRegisterBitfieldsSummaryViewResultSchema,
+    ),
+    examples: [
+      {
+        title:
+          "Decode Cortex-M Thumb MMIO RMW bitmasks and status polling with touch-only SVD slicing",
+        input: {
+          path: "/artifacts/stm32_app.bin",
+          architecture: "arm-thumb",
+          base_address: "0x08000000",
+          detail: "summary",
+        },
+      },
+      {
+        title:
+          "Audit RISC-V peripheral initialization and unbounded status polling loops",
+        input: {
+          path: "/artifacts/rv32_boot.bin",
+          architecture: "riscv32",
+          base_address: "0x80000000",
         },
       },
     ],

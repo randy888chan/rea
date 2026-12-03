@@ -21,6 +21,7 @@ import { projectDevicetreeView } from "./devicetreeView.js";
 import { projectEspNvsView } from "./espNvsView.js";
 import { projectFirmwareLiteralPoolsView } from "./firmwareLiteralPoolsView.js";
 import { projectFirmwareMmioSynthesisView } from "./firmwareMmioSynthesisView.js";
+import { projectFirmwareRegisterBitfieldsView } from "./firmwareRegisterBitfieldsView.js";
 import { projectFirmwareVectorTableView } from "./firmwareVectorTableView.js";
 import { projectLabviewArtifactView } from "./labviewArtifactView.js";
 import { projectUefiExtractionView } from "./uefiExtractionView.js";
@@ -219,6 +220,10 @@ const retainedViewProjectors = new Map<string, RetainedViewProjector>([
   retain("inspect_esp_nvs", projectEspNvsView),
   retain("inspect_firmware_literal_pools", projectFirmwareLiteralPoolsView),
   retain("inspect_firmware_mmio_synthesis", projectFirmwareMmioSynthesisView),
+  retain(
+    "inspect_firmware_register_bitfields",
+    projectFirmwareRegisterBitfieldsView,
+  ),
   retain("inspect_firmware_vector_table", projectFirmwareVectorTableView),
   retain("inspect_labview_artifact", projectLabviewArtifactView),
   retain("inspect_uefi_firmware", projectUefiFirmwareView),

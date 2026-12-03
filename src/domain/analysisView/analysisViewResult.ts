@@ -77,6 +77,11 @@ import {
   firmwareMmioSynthesisViewRequestSchema,
 } from "./firmwareMmioSynthesisView.js";
 import {
+  firmwareRegisterBitfieldsSummarySchema,
+  firmwareRegisterBitfieldsViewItemsSchema,
+  firmwareRegisterBitfieldsViewRequestSchema,
+} from "./firmwareRegisterBitfieldsView.js";
+import {
   firmwareVectorTableSummarySchema,
   firmwareVectorTableViewItemsSchema,
   firmwareVectorTableViewRequestSchema,
@@ -248,6 +253,7 @@ import { devicetreeSummaryViewResultSchema } from "./summarySchemas/devicetreeSu
 import { evtxArchiveSummaryViewResultSchema } from "./summarySchemas/evtxArchiveSummarySchema.js";
 import { espNvsSummaryViewResultSchema } from "./summarySchemas/espNvsSummarySchema.js";
 import { firmwareMmioSynthesisSummaryViewResultSchema } from "./summarySchemas/firmwareMmioSynthesisSummarySchema.js";
+import { firmwareRegisterBitfieldsSummaryViewResultSchema } from "./summarySchemas/firmwareRegisterBitfieldsSummarySchema.js";
 import { firmwareVectorTableSummaryViewResultSchema } from "./summarySchemas/firmwareVectorTableSummarySchema.js";
 import { labviewArtifactSummaryViewResultSchema } from "./summarySchemas/labviewArtifactSummarySchema.js";
 import {
@@ -388,6 +394,7 @@ export {
   firmwareLiteralPoolsPageViewResultSchema,
   firmwareLiteralPoolsSummaryViewResultSchema,
   firmwareMmioSynthesisSummaryViewResultSchema,
+  firmwareRegisterBitfieldsSummaryViewResultSchema,
   firmwareVectorTableSummaryViewResultSchema,
   labviewArtifactSummaryViewResultSchema,
   elfDependenciesSummaryViewResultSchema,
@@ -859,6 +866,7 @@ export const analysisViewResultSchema = z.discriminatedUnion("kind", [
     espNvsSummaryViewResultSchema,
     firmwareLiteralPoolsSummaryViewResultSchema,
     firmwareMmioSynthesisSummaryViewResultSchema,
+    firmwareRegisterBitfieldsSummaryViewResultSchema,
     firmwareVectorTableSummaryViewResultSchema,
     labviewArtifactSummaryViewResultSchema,
     uefiFirmwareSummaryViewResultSchema,
@@ -950,6 +958,14 @@ export const analysisViewResultSchema = z.discriminatedUnion("kind", [
     view: firmwareVectorTableViewRequestSchema,
     vector_table: firmwareVectorTableSummarySchema,
     items: firmwareVectorTableViewItemsSchema,
+  }),
+  z.strictObject({
+    ...viewResultBase,
+    kind: z.literal("firmware-register-bitfields"),
+    parent_operation: z.literal("inspect_firmware_register_bitfields"),
+    view: firmwareRegisterBitfieldsViewRequestSchema,
+    register_bitfields: firmwareRegisterBitfieldsSummarySchema,
+    items: firmwareRegisterBitfieldsViewItemsSchema,
   }),
   z.strictObject({
     ...viewResultBase,

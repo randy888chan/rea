@@ -321,6 +321,7 @@ export const ENTRY_FILES = Object.freeze(
         "espNvs/EspNvsProvider.ts",
         "literalPools/FirmwareLiteralPoolsProvider.ts",
         "mmioSynthesis/FirmwareMmioSynthesisProvider.ts",
+        "registerBitfields/FirmwareRegisterBitfieldsProvider.ts",
         "vectorTable/FirmwareVectorTableProvider.ts",
       ],
       flutter: ["FlutterBuildProvider.ts", "FlutterProviderIdentity.ts"],

@@ -30,6 +30,7 @@ export const AGENT_BUDGET_OPERATIONS = [
   "inspect_evtx_archive",
   "inspect_firmware_literal_pools",
   "inspect_firmware_mmio_synthesis",
+  "inspect_firmware_register_bitfields",
   "inspect_firmware_vector_table",
   "inspect_go_binary",
   "inspect_labview_artifact",

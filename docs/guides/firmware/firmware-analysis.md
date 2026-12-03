@@ -19,7 +19,10 @@ exception vectors, external IRQ handler addresses, and optional CMSIS-SVD
 interrupt bindings without opening a session, and use
 [`inspect_firmware_mmio_synthesis`](firmware-mmio-synthesis.md) to disassemble
 split-immediate MMIO peripheral accesses across RISC-V, MIPS32, PowerPC, and
-ARM64 images. Once a firmware or kernel target is open in a native provider, use
+ARM64 images, or use
+[`inspect_firmware_register_bitfields`](firmware-register-bitfields.md) to
+decode MMIO read-modify-write bitmasks, status-polling loops, and touch-only
+CMSIS-SVD register slices without opening a session. Once a firmware or kernel target is open in a native provider, use
 [`inspect_procedure_hardware_instructions`](hardware-instruction-channels.md) to
 extract privileged system-register, CSR, special-register, barrier, and x86 port
 I/O instructions from disassembled procedures.
