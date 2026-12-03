@@ -119,6 +119,7 @@ export const PE_OVERLAY_LEADING_FORMATS = [
   "devicetree",
   "esp-nvs",
   "deb",
+  "unreal-pak",
   "labview-rsrc",
   "systemd-journal",
   "auditd-log",
